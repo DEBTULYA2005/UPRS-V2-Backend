@@ -52,13 +52,7 @@ def build_model(content_df, interaction_df):
 
 
 def recomender(user_id, top_n=5, *, content_df, interaction_df):
-    """Steps 10-17 of the original file.
-
-    Returns a list of (content_id, title, score) tuples, exactly like the
-    original. NOTE (original behaviour, kept): if top_n is larger than the
-    number of unseen items, already-seen items come back with score -1.
-    The API layer filters those out; this function is left as-is.
-    """
+    
     content_df, similarity_matrix, id_to_index = build_model(content_df, interaction_df)
 
     # 10. SELECT USER
@@ -108,9 +102,6 @@ def recomender(user_id, top_n=5, *, content_df, interaction_df):
     return recomendations
 
 
-# ---------------------------------------------------------------------------
-# ADDITION (not part of the Lesson 6 function): content-to-content similarity
-# ---------------------------------------------------------------------------
 def similar_content(content_id, top_n, *, content_df, interaction_df):
     """Items most similar to `content_id` using the same TF-IDF + cosine matrix.
 
