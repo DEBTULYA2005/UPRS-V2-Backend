@@ -1,32 +1,3 @@
-"""
-Lesson 6 recommendation algorithm - integrated from your recommendation_engine.py
-
-WHAT WAS CHANGED vs. your original file (and nothing else):
-
-  * Your file built `content_df` / `interaction_df` from hard-coded demo data
-    at import time and used them as module-level globals. Here the SAME two
-    DataFrames (same columns) are passed in, loaded from PostgreSQL by
-    `recommendation_engine/data_loader.py`.
-  * Steps 3-9 (popularity, normalisation, text, TF-IDF, cosine similarity,
-    id->index map) live in `build_model()` so they run on the passed-in data.
-  * Steps 10-17 live in `recomender()`, same name and same first two
-    arguments `(user_id, top_n=5)` as your original.
-  * `print()` calls were removed (a web server should not print), and the
-    demo `r = recomender(...)` line at the bottom was removed.
-
-UNCHANGED: popularity = interaction count / max count; TF-IDF over
-"title category description"; cosine similarity; weighted sum of similarity
-rows; division by total weight; final = 0.8 * personalisation + 0.2 *
-popularity; seen content set to -1; argsort descending; top_n.
-Interaction weights (view=1, search=2, like=3, save=4) are in weights.py.
-
-`similar_content()` at the bottom is an ADDITION (it is not part of your
-Lesson 6 function). It reuses the same TF-IDF + cosine matrix to power
-GET /api/recommendations/similar/. It does not touch `recomender()`.
-
-Your untouched original is kept in reference/lesson6_original.py.
-"""
-
 import numpy as np
 import pandas as pd
 
